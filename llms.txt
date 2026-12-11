@@ -19,7 +19,7 @@
 
 ## Sapphire Fountains projects
 
-- **ERPNext Enhancements** (Frappe v16, Python, 40+ modules): The company's custom ERPNext app: project planning and Gantt views, procurement approvals, maintenance contracts, rentals, a time-clock kiosk app, QuickBooks and Stripe. Over 200,000 lines of Python.
+- **ERPNext Enhancements** (Frappe v16, Python, 41 modules): The company's custom ERPNext app: project planning and Gantt views, estimating, procurement approvals, maintenance contracts, rentals, a time-clock kiosk app, and QuickBooks and Stripe integrations. About 460,000 lines of Python, with 435,000 more in tests.
 - **Triton** (FastAPI, Vue 3, Gemini on Vertex AI): An AI companion over ERPNext, Google Workspace, QuickBooks and the phone line. Streaming chat with tool use, a morning briefing, call transcription and CRM logging; every write is confirmed and audit-logged.
 - **Aquafect** (Rust, Unreal Engine 5): A fountain simulator with one design model for hydraulics, electrical, show programming and client renders. A pure-Rust engine with a C interface into Unreal Engine 5.
 - **Digital Rain Curtain** (three.js, WebGPU, ESP32): Simulator, show designer and controller tooling for a digital rain curtain built with a University of Utah mechanical engineering class. Hydraulics, 3D preview and controller firmware, in one offline HTML file.
