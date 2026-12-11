@@ -1,649 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO METADATA -->
-    <title>Nikolas Bradshaw | ERPNext Architect & Project Manager</title>
-    <meta name="description" content="Portfolio of Nikolas Bradshaw. Project Manager and Engineer in Bountiful, UT. Expert in ERPNext, Python, and Operations Management.">
-    <meta name="keywords" content="Nikolas Bradshaw, ERPNext, Frappe, Python, Sapphire Fountains, Project Manager, Bountiful UT, C#, .NET, Agile">
-    <meta name="author" content="Nikolas Bradshaw">
-    
-    <!-- Open Graph -->
-    <meta property="og:title" content="Nikolas Bradshaw | ERPNext Architect">
-    <meta property="og:description" content="Bridging the gap between physical operations and enterprise software.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://nbbshaw.com/">
-    <meta property="og:image" content="https://nbbshaw.com/profile.jpg">
-
-    <!-- FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-
-    <!-- ICONS -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-    <style>
-        /* --- VARIABLES & THEME --- */
-        :root {
-            /* Carbon Blue Theme */
-            --bg-dark: #0b1120;       
-            --bg-glass: rgba(30, 41, 59, 0.6);
-            --bg-card: rgba(15, 23, 42, 0.6);
-            
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            
-            --primary: #3b82f6;       /* Standard Blue */
-            --accent: #06b6d4;        /* Cyan/Carbon highlight */
-            --code: #cbd5e1;
-            
-            --border: rgba(148, 163, 184, 0.15);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            background-image: 
-                radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.08), transparent 25%),
-                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.08), transparent 25%);
-            background-attachment: fixed;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        a { text-decoration: none; color: inherit; transition: all 0.2s ease; }
-        ul { list-style: none; }
-
-        /* --- LAYOUT --- */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .section {
-            padding: 100px 0;
-            position: relative;
-        }
-
-        /* --- TYPOGRAPHY --- */
-        h1, h2, h3 {
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        h1 {
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            line-height: 1.1;
-            background: linear-gradient(135deg, #fff 30%, #94a3b8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1.5rem;
-        }
-
-        h2 {
-            font-size: 2rem;
-            margin-bottom: 3rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        h2::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--border), transparent);
-        }
-
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .highlight {
-            color: var(--accent);
-        }
-
-        /* --- NAV --- */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background: rgba(11, 17, 32, 0.85);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            padding: 1rem 0;
-        }
-
-        .nav-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-weight: 700;
-            font-size: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .logo-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            box-shadow: 0 0 12px var(--accent);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-        }
-
-        .nav-links a {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-main);
-            text-shadow: 0 0 20px rgba(255,255,255,0.3);
-        }
-
-        /* --- HERO --- */
-        .hero {
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-            padding-top: 80px;
-        }
-
-        .hero-inner {
-            display: flex;
-            align-items: center;
-            gap: 60px;
-            flex-wrap: wrap-reverse; 
-        }
-
-        .hero-content {
-            flex: 1.5;
-            min-width: 300px;
-        }
-
-        .hero-image-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            min-width: 280px;
-        }
-
-        .profile-img {
-            width: 260px;
-            height: 260px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid rgba(59, 130, 246, 0.3);
-            box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .profile-img:hover {
-            transform: scale(1.02);
-            border-color: var(--accent);
-        }
-
-        .hero-tag {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--accent);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-            background: rgba(6, 182, 212, 0.1);
-            padding: 6px 12px;
-            border-radius: 4px;
-            border: 1px solid rgba(6, 182, 212, 0.2);
-        }
-
-        .hero-desc {
-            max-width: 600px;
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-        }
-
-        .btn-group {
-            display: flex;
-            gap: 16px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: transform 0.2s;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-            color: white;
-            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
-        }
-
-        .btn-ghost {
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            background: rgba(255,255,255,0.03);
-        }
-
-        .btn-ghost:hover {
-            background: rgba(255,255,255,0.08);
-            border-color: var(--text-muted);
-        }
-
-        /* --- CARDS & GRID --- */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 24px;
-        }
-
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 2rem;
-            border-radius: 12px;
-            transition: transform 0.3s, border-color 0.3s;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.75rem;
-            color: var(--text-main);
-        }
-
-        .card p {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            margin-bottom: 1.5rem;
-            flex-grow: 1;
-        }
-
-        .folder-icon { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
-
-        /* --- TECH STACK --- */
-        .stack-row {
-            display: flex;
-            align-items: center;
-            margin-bottom: 20px;
-            padding: 16px;
-            background: rgba(255,255,255,0.02);
-            border-radius: 8px;
-            border: 1px solid var(--border);
-        }
-
-        .stack-label {
-            width: 140px;
-            font-weight: 600;
-            color: var(--text-main);
-            flex-shrink: 0;
-        }
-
-        .stack-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            background: rgba(0,0,0,0.2);
-            padding: 4px 10px;
-            border-radius: 4px;
-            border: 1px solid transparent;
-        }
-        
-        .tag.highlight-tag {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: rgba(6, 182, 212, 0.05);
-        }
-
-        /* --- TIMELINE --- */
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-            border-left: 2px solid var(--border);
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 40px;
-        }
-
-        .timeline-item::before {
-            content: "";
-            position: absolute;
-            left: -36px;
-            top: 5px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--bg-dark);
-            border: 2px solid var(--accent);
-        }
-
-        .timeline-date {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            color: var(--accent);
-            margin-bottom: 6px;
-        }
-
-        .timeline-role {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .timeline-company {
-            font-size: 1rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-        
-        .timeline-desc {
-            font-size: 0.95rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* --- CONTACT --- */
-        .contact-box {
-            background: linear-gradient(180deg, rgba(30, 41, 59, 0.4), rgba(15, 23, 42, 0.8));
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            padding: 40px 0;
-            text-align: center;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* --- MOBILE --- */
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .hero-inner { flex-direction: column-reverse; gap: 30px; text-align: center; }
-            .btn-group { justify-content: center; }
-            .stack-row { flex-direction: column; align-items: flex-start; gap: 10px; }
-            .stack-label { width: 100%; color: var(--primary); }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- NAV -->
-    <nav>
-        <div class="container nav-inner">
-            <a href="#" class="logo">
-                <div class="logo-dot"></div>
-                <span class="mono">NBBSHAW</span>
-            </a>
-            <div class="nav-links">
-                <a href="#about">Experience</a>
-                <a href="#erp-work">ERPNext</a>
-                <a href="#skills">Skills</a>
-                <a href="#contact">Contact</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- HERO -->
-    <section class="hero container">
-        <div class="hero-inner">
-            <div class="hero-content">
-                <span class="hero-tag mono">Project Manager | Operations Engineer</span>
-                <h1>Bridging the gap between<br> <span class="highlight">Physical Operations</span> and <span class="highlight">Software</span>.</h1>
-                <p class="hero-desc">
-                    I'm Nikolas Bradshaw. I combine deep operational experience with full-stack engineering to build robust enterprise systems. From production lines to server racks, I make things work.
-                </p>
-                <div class="btn-group">
-                    <a href="#about" class="btn btn-primary">
-                        View Journey
-                        <i class="ph ph-arrow-right"></i>
-                    </a>
-                    <a href="https://github.com/sapphirefountains" target="_blank" class="btn btn-ghost">
-                        <i class="ph ph-github-logo"></i>
-                        Github
-                    </a>
-                </div>
-            </div>
-            
-            <div class="hero-image-container">
-                <img src="profile.jpg" alt="Nikolas Bradshaw" class="profile-img">
-            </div>
-        </div>
-    </section>
-
-    <!-- CURRENT PROJECTS -->
-    <section id="erp-work" class="section">
-        <div class="container">
-            <h2><i class="ph ph-buildings"></i> Current Architecture @ Sapphire Fountains</h2>
-            <div class="grid">
-                <div class="card">
-                    <i class="ph ph-arrows-left-right folder-icon"></i>
-                    <h3>QuickBooks Time Bridge</h3>
-                    <p>
-                        A robust sync engine integrating legacy QuickBooks Time data into ERPNext. Handles complex mapping for payroll accuracy and historical data integrity.
-                    </p>
-                </div>
-
-                <div class="card">
-                    <i class="ph ph-briefcase folder-icon"></i>
-                    <h3>Project Module Overhaul</h3>
-                    <p>
-                        Customized Frappe scripts to enhance resource allocation and costing logic, tailoring the ERPNext Projects module to specific operational workflows.
-                    </p>
-                </div>
-                
-                 <div class="card">
-                    <i class="ph ph-users-three folder-icon"></i>
-                    <h3>CRM Optimization</h3>
-                    <p>
-                        Developed custom apps (`crm_enhancements`) to automate lead assignment and status workflows, streamlining the sales-to-operations handoff.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PROFESSIONAL JOURNEY (RESUME) -->
-    <section id="about" class="section">
-        <div class="container">
-            <h2><i class="ph ph-trend-up"></i> Professional Journey</h2>
-            
-            <div class="timeline">
-                <!-- Current -->
-                <div class="timeline-item">
-                    <div class="timeline-date">May 2025 — Present</div>
-                    <div class="timeline-role">Project Manager & Operations Lead</div>
-                    <div class="timeline-company">Sapphire Fountains | Bountiful, UT</div>
-                    <div class="timeline-desc">
-                        Leading the enterprise migration from QuickBooks to ERPNext. Developing custom Python/Frappe applications to manage travel logistics, time tracking, and operational workflows.
-                    </div>
-                </div>
-
-                <!-- Freelance -->
-                <div class="timeline-item">
-                    <div class="timeline-date">2014 — Present</div>
-                    <div class="timeline-role">Freelance Software Engineer</div>
-                    <div class="timeline-company">Remote / Salt Lake City, UT</div>
-                    <div class="timeline-desc">
-                        Creating software packages that increase sales and reduce security threats. Successfully deployed and maintained a worldwide network of servers for content delivery. Managed business software with 99.9% uptime on self-developed low-power server networks.
-                    </div>
-                </div>
-
-                <!-- Nutraceutical -->
-                <div class="timeline-item">
-                    <div class="timeline-date">2018</div>
-                    <div class="timeline-role">Liquids Supervisor (Operations)</div>
-                    <div class="timeline-company">Nutraceutical | Ogden, UT</div>
-                    <div class="timeline-desc">
-                        Supervised 40+ employees across 11 production lines. Managed hiring, training on regulations, and coordinated shipping logistics for 100+ stores. This role cemented my understanding of physical manufacturing workflows.
-                    </div>
-                </div>
-
-                <!-- Ivanti -->
-                <div class="timeline-item">
-                    <div class="timeline-date">2017</div>
-                    <div class="timeline-role">Test Engineer</div>
-                    <div class="timeline-company">Ivanti | Salt Lake City, UT</div>
-                    <div class="timeline-desc">
-                        Formulated test cases for the Avalanche team in a "dark" networked environment. Collaborated with device manufacturers to ensure high-quality code deployment on mobile endpoints.
-                    </div>
-                </div>
-
-                <!-- ARUP -->
-                <div class="timeline-item">
-                    <div class="timeline-date">2016</div>
-                    <div class="timeline-role">Software Engineer</div>
-                    <div class="timeline-company">ARUP Laboratories | Salt Lake City, UT</div>
-                    <div class="timeline-desc">
-                        Worked in a highly secure, HIPAA-compliant environment. Utilized the C# Microsoft stack to develop secure applications, third-party billing options, and comprehensive reporting tools.
-                    </div>
-                </div>
-
-                <!-- Vant4ge -->
-                <div class="timeline-item">
-                    <div class="timeline-date">2013 — 2016</div>
-                    <div class="timeline-role">Software Engineer</div>
-                    <div class="timeline-company">Vant4ge | Salt Lake City, UT</div>
-                    <div class="timeline-desc">
-                        Developed cutting-edge criminal justice and rehabilitation tools. Deployed methodologies to accelerate development schedules, directly leading to increased company revenue.
-                    </div>
-                </div>
-                
-                <!-- Spring Mobile -->
-                 <div class="timeline-item">
-                    <div class="timeline-date">2012 — 2013</div>
-                    <div class="timeline-role">Web Developer</div>
-                    <div class="timeline-company">Spring Mobile | Salt Lake City, UT</div>
-                    <div class="timeline-desc">
-                        Updated the entire site system to be compliant with modern mobile browsers, eliminating dependency on legacy Flash and Java technologies.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-        <div class="container">
-            <h2><i class="ph ph-code"></i> Skills & Competencies</h2>
-            
-            <div class="stack-row">
-                <div class="stack-label">Core Tech</div>
-                <div class="stack-tags">
-                    <span class="tag highlight-tag">Python (Expert)</span>
-                    <span class="tag highlight-tag">Frappe / ERPNext</span>
-                    <span class="tag">JavaScript (Vue.js)</span>
-                    <span class="tag">SQL / MariaDB</span>
-                    <span class="tag">C# / .NET</span>
-                    <span class="tag">HTML5 / CSS3</span>
-                </div>
-            </div>
-
-            <div class="stack-row">
-                <div class="stack-label">Infrastructure</div>
-                <div class="stack-tags">
-                    <span class="tag">Docker</span>
-                    <span class="tag">Linux SysAdmin</span>
-                    <span class="tag">Nginx / LLS</span>
-                    <span class="tag">Git</span>
-                    <span class="tag">Web Infrastructure</span>
-                    <span class="tag">Hardware / IoT</span>
-                </div>
-            </div>
-
-            <div class="stack-row">
-                <div class="stack-label">Functional</div>
-                <div class="stack-tags">
-                    <span class="tag highlight-tag">Project Management</span>
-                    <span class="tag">Agile / Scrum</span>
-                    <span class="tag">Risk Assessment</span>
-                    <span class="tag">Resource Management</span>
-                    <span class="tag">Operations Efficiency</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="container" style="padding-bottom: 100px;">
-        <div class="contact-box">
-            <h2 style="justify-content: center; margin-bottom: 1rem;">Let's Connect</h2>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">
-                Based in Bountiful, Utah. Available for consulting on ERPNext migrations and custom automation.
-            </p>
-            <div style="margin-bottom: 30px; font-family: 'JetBrains Mono', monospace; color: var(--accent);">
-                (801) 820-0044
-            </div>
-            <a href="mailto:contact@nbbshaw.com" class="btn btn-primary">
-                <i class="ph ph-envelope-simple"></i>
-                Email Me
-            </a>
-        </div>
-    </section>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Nikolas Bradshaw. Built with <i class="ph ph-coffee" style="color: var(--accent)"></i> and Love.</p>
-        </div>
-    </footer>
-
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nikolas Bradshaw | Infinary and Sapphire Fountains</title>
+<meta name="description" content="Nikolas Bradshaw, founder of Infinary and Operations Manager at Sapphire Fountains. ERPNext systems, AI agents inside the ERP, and engineering software for commercial fountains. Bountiful, Utah.">
+<meta name="author" content="Nikolas Bradshaw">
+<link rel="canonical" href="https://nbbshaw.com/">
+<meta property="og:title" content="Nikolas Bradshaw">
+<meta property="og:description" content="ERPNext systems, AI agents inside the ERP, and engineering software for commercial fountains.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nbbshaw.com/">
+<meta property="og:image" content="https://nbbshaw.com/profile.jpg">
+<meta name="theme-color" content="#151a22">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23151a22'/%3E%3Crect x='16' width='16' height='32' fill='%230b5cc7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#121620,#eef2f7);--bg:light-dark(#ffffff,#0e1218);--soft:light-dark(#5a6475,#a7b1c0);--dk:#151a22;--bl:#0b5cc7;--co:#ff6a45;--line:light-dark(#e3e7ee,#262d39)}
+
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;opacity:.75}
+
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav b{font-family:"Space Grotesk";font-size:18px}
+nav div{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:500;color:var(--soft);padding:10px 0}nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
+.half{padding:290px max(5vw,16px) clamp(48px,7vw,110px);display:flex;flex-direction:column;gap:18px;min-height:560px;justify-content:flex-end}
+.half.l{background:var(--dk);color:#eef2f7}.half.r{background:var(--bl);color:#fff}
+.half .art{width:min(100%,380px);margin:0 auto auto}
+.half h2{font-size:clamp(28px,3.4vw,44px)}
+.half p{margin:0;max-width:44ch;opacity:.9}
+.half a.go{align-self:flex-start;font-weight:600;text-decoration:none;border-bottom:2px solid currentColor;padding:8px 0}
+.who{position:absolute;left:50%;top:clamp(24px,3vw,40px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;width:min(92%,640px);z-index:2}
+.who img{width:132px;height:132px;border-radius:50%;border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.who h1{white-space:nowrap;font-size:clamp(30px,3.8vw,48px);color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.who p{margin:0;color:#fff;background:rgba(0,0,0,.35);padding:6px 14px;border-radius:999px;font-size:15px}
+.lead{text-align:center}.lead p{font-size:clamp(19px,2vw,24px);max-width:36ch;margin:0 auto}
+.ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.ch.dk{background:var(--dk);color:#eef2f7}.ch.bl{background:var(--bl);color:#fff}
+.ch header{display:flex;flex-direction:column;gap:14px;position:sticky;top:88px;align-self:start}
+.ch header h2{font-size:clamp(34px,4vw,52px)}.ch header p{margin:0;opacity:.88}
+.ch .tg{color:var(--co);font-weight:600}.ch.bl .tg{color:#ffd9cc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}
+.grid article{padding:24px 0;border-top:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;gap:8px}
+.ch.dk .grid article{background:var(--dk)}.ch.bl .grid article{background:var(--bl)}
+.grid h3{font-size:22px}.grid p{margin:0;opacity:.9}.grid .st{font-size:14px;opacity:.7}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.two h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:24px}
+ol{list-style:none;margin:0;padding:0}ol li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+ol .yr{color:var(--soft);grid-row:span 2}ol li span:last-child{color:var(--soft)}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}.sk h4{font-size:17px;color:var(--co)}.sk p{margin:4px 0 0;color:var(--soft)}
+.ct{background:var(--co);color:#1a0d08;text-align:center}.ct h2{font-size:clamp(32px,4vw,52px)}.ct p{margin:14px auto 22px;max-width:46ch}
+.ct a.btn{display:inline-block;background:#1a0d08;color:#fff;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:600;min-height:44px}
+footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--soft);font-size:14px}
+@media(max-width:760px){.hero,.ch,.two{grid-template-columns:minmax(0,1fr)}.who{position:static;transform:none;width:auto;padding:28px 16px;background:linear-gradient(90deg,var(--dk) 50%,var(--bl) 50%)}.half{min-height:0;padding-top:32px}.who h1{white-space:normal}.ch header{position:static}.sk{grid-template-columns:minmax(0,1fr)}nav div{gap:14px}}
+</style></head><body>
+<nav><b>Nikolas Bradshaw</b><div><a href="#infinary">Infinary</a><a href="#sapphire">Sapphire Fountains</a><a href="#history">History</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">
+<div class="who"><img src="profile.jpg" alt="Portrait of Nikolas Bradshaw"><h1>Nikolas Bradshaw</h1><p>Founder of Infinary · Operations Manager at Sapphire Fountains</p></div>
+<div class="half l"><svg viewBox="0 0 400 320" aria-hidden="true" class="art">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3340"/><stop offset="1" stop-color="#1a1f28"/></linearGradient></defs>
+<ellipse cx="200" cy="296" rx="150" ry="14" fill="#0b0e13"/>
+<rect x="110" y="40" width="180" height="250" rx="10" fill="url(#g1)" stroke="#3c4656"/>
+<rect x="290" y="40" width="14" height="250" rx="4" fill="#0f1319"/>
+<rect x="126" y="60" width="148" height="32" rx="5" fill="#222935" stroke="#394354"/><circle cx="144" cy="76" r="4" fill="#4fd1c5"/><rect x="160" y="72" width="60" height="8" rx="4" fill="#3a4555"/><rect x="126" y="104" width="148" height="32" rx="5" fill="#222935" stroke="#394354"/><circle cx="144" cy="120" r="4" fill="#ff7a59"/><rect x="160" y="116" width="83" height="8" rx="4" fill="#3a4555"/><rect x="126" y="148" width="148" height="32" rx="5" fill="#222935" stroke="#394354"/><circle cx="144" cy="164" r="4" fill="#4fd1c5"/><rect x="160" y="160" width="106" height="8" rx="4" fill="#3a4555"/><rect x="126" y="192" width="148" height="32" rx="5" fill="#222935" stroke="#394354"/><circle cx="144" cy="208" r="4" fill="#4fd1c5"/><rect x="160" y="204" width="69" height="8" rx="4" fill="#3a4555"/><rect x="126" y="236" width="148" height="32" rx="5" fill="#222935" stroke="#394354"/><circle cx="144" cy="252" r="4" fill="#4fd1c5"/><rect x="160" y="248" width="92" height="8" rx="4" fill="#3a4555"/>
+<path d="M290 110 C340 110 340 60 380 60" stroke="#4fd1c5" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+<circle cx="382" cy="60" r="8" fill="#4fd1c5"/>
+<path d="M110 200 C60 200 60 250 20 250" stroke="#ff7a59" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+<circle cx="18" cy="250" r="8" fill="#ff7a59"/>
+</svg><h2>Software for the ERP</h2><p>Infinary deploys single-tenant ERPNext on the client&#x27;s own GCP project, with their own encryption keys, no per-seat licensing, and AI agents built into everyday workflows.</p><a class="go" href="#infinary">Infinary work</a></div>
+<div class="half r"><svg viewBox="0 0 400 320" aria-hidden="true" class="art">
+<defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#5fb4f0"/></linearGradient>
+<linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eef5"/><stop offset="1" stop-color="#b9c6d6"/></linearGradient></defs>
+<ellipse cx="200" cy="298" rx="170" ry="14" fill="#0a3f8a" opacity=".5"/>
+<path d="M200 230 C200 120 200 80 200 40" stroke="#bfe6ff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M200 50 C150 50 120 120 100 230" stroke="#bfe6ff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+<path d="M200 50 C250 50 280 120 300 230" stroke="#bfe6ff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+<path d="M200 90 C170 90 155 150 145 230" stroke="#e6f6ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M200 90 C230 90 245 150 255 230" stroke="#e6f6ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M40 240 Q200 220 360 240 L346 290 Q200 306 54 290 Z" fill="url(#b1)"/>
+<path d="M54 246 Q200 230 346 246 L340 262 Q200 248 60 262 Z" fill="url(#w1)"/>
+<path d="M54 290 Q200 306 346 290" stroke="#8fa3ba" stroke-width="3" fill="none"/>
+</svg><h2>Software for the water</h2><p>Sapphire Fountains designs, builds, services and rents commercial fountains and water features. I moved the company from QuickBooks to a self-hosted ERPNext on Google Cloud and build the tools around it.</p><a class="go" href="#sapphire">Sapphire Fountains work</a></div>
+</header>
+<section class="band lead"><p>I build the software that runs real operations: ERPNext systems, the AI agents that work inside them, and the engineering tools behind commercial fountains.</p></section>
+<section class="band ch dk" id="infinary"><header><span class="tg">Sovereign ERP architecture</span><h2>Infinary</h2><p>Infinary deploys single-tenant ERPNext on the client&#x27;s own GCP project, with their own encryption keys, no per-seat licensing, and AI agents built into everyday workflows.</p><a href="https://infinary.io">infinary.io</a></header><div class="grid"><article><h3>Infinary platform</h3><p class="st">Astro · SolidJS · Terraform · GCP</p><p>The marketing site, the customer portal, the control-plane API and per-customer infrastructure in one monorepo. Golden ERPNext v16 images are built in Cloud Build and provisioned with Terraform.</p></article><article><h3>Kremio</h3><p class="st">Expo · TypeScript · iOS and Android</p><p>A mobile app for any Frappe or ERPNext site: lists and forms drawn from metadata, an approvals inbox, barcode scanning, push notifications and full offline sync with on-screen conflict resolution.</p></article><article><h3>Kremio Connect</h3><p class="st">Frappe app · MCP server</p><p>The server half of Kremio. Every action the app or an AI client can take, with Frappe permissions checked and an audit log written on every call, plus an MCP endpoint for AI tools.</p></article><article><h3>Infinary Controls</h3><p class="st">Frappe app · Ed25519</p><p>The customer&#x27;s console for giving Infinary&#x27;s AI agents access to their ERP, and taking it away. Pairing is one-time and customer-initiated; every agent call carries a signed, replay-proof assertion.</p></article><article><h3>Infinary Agent</h3><p class="st">Python sidecar · outbound only</p><p>Runs on every managed instance and reports home without opening an inbound port. A dual fingerprint of files and database customizations tells safe one-click upgrades apart from ones that need a person.</p></article><article><h3>Outreach sequences</h3><p class="st">Frappe · ERPNext CRM</p><p>Infinary&#x27;s own sales tooling inside ERPNext: multi-step email sequences, a review queue and pacing rules built on the Lead record.</p></article></div></section>
+<section class="band ch bl" id="sapphire"><header><span class="tg">Design · Build · Service · Rent</span><h2>Sapphire Fountains</h2><p>Sapphire Fountains designs, builds, services and rents commercial fountains and water features. I moved the company from QuickBooks to a self-hosted ERPNext on Google Cloud and build the tools around it.</p><a href="https://sapphirefountains.com">sapphirefountains.com</a></header><div class="grid"><article><h3>ERPNext Enhancements</h3><p class="st">Frappe v16 · Python · 40+ modules</p><p>The company&#x27;s custom ERPNext app: project planning and Gantt views, procurement approvals, maintenance contracts, rentals, a time-clock kiosk app, QuickBooks and Stripe. Over 200,000 lines of Python.</p></article><article><h3>Triton</h3><p class="st">FastAPI · Vue 3 · Gemini on Vertex AI</p><p>An AI companion over ERPNext, Google Workspace, QuickBooks and the phone line. Streaming chat with tool use, a morning briefing, call transcription and CRM logging; every write is confirmed and audit-logged.</p></article><article><h3>Aquafect</h3><p class="st">Rust · Unreal Engine 5</p><p>A fountain simulator with one design model for hydraulics, electrical, show programming and client renders. A pure-Rust engine with a C interface into Unreal Engine 5.</p></article><article><h3>Digital Rain Curtain</h3><p class="st">three.js · WebGPU · ESP32</p><p>Simulator, show designer and controller tooling for a digital rain curtain built with a University of Utah mechanical engineering class. Hydraulics, 3D preview and controller firmware, in one offline HTML file.</p></article><article><h3>Fountain Lovers</h3><p class="st">Astro · Cloudflare Workers</p><p>A blog that features one fountain a week, with a staff submission app that signs in with Google and commits posts straight to the site.</p></article></div></section>
+<section class="band" id="history"><div class="wrap two"><div><h2>Where I've worked</h2><ol><li><span class="yr">2026 to now</span><b>Founder</b><span>Infinary</span></li><li><span class="yr">2025 to now</span><b>Operations Manager</b><span>Sapphire Fountains</span></li><li><span class="yr">2014 to now</span><b>Freelance software engineer</b><span>Remote, Salt Lake City</span></li><li><span class="yr">2018</span><b>Liquids supervisor</b><span>Nutraceutical</span></li><li><span class="yr">2017</span><b>Test engineer</b><span>Ivanti</span></li><li><span class="yr">2016</span><b>Software engineer</b><span>ARUP Laboratories</span></li><li><span class="yr">2013 to 2016</span><b>Software engineer</b><span>Vant4ge</span></li><li><span class="yr">2012 to 2013</span><b>Web developer</b><span>Spring Mobile</span></li></ol></div><div><h2>What I work with</h2><div class="sk"><div><h4>ERP</h4><p>Frappe / ERPNext · Python · MariaDB · QuickBooks migration</p></div><div><h4>AI</h4><p>Gemini on Vertex AI · MCP servers · Agent tooling · RAG</p></div><div><h4>Platform</h4><p>Google Cloud · Terraform · Cloud Build · Cloudflare Workers · Docker</p></div><div><h4>Apps</h4><p>Vue 3 · SolidJS · Astro · Expo / React Native · FastAPI</p></div><div><h4>Engineering</h4><p>Rust · Unreal Engine 5 · three.js · ESP32</p></div><div><h4>Operations</h4><p>Project management · Process design · Team leadership</p></div></div></div></div></section>
+<section class="band ct" id="contact"><h2>Let's build something that runs</h2><p>Based in Bountiful, Utah. Talk to me about ERPNext, AI agents inside your ERP, or a water feature that needs real engineering.</p><a class="btn" href="mailto:contact@nbbshaw.com">Email contact@nbbshaw.com</a><p style="margin-top:12px">(801) 820-0044</p></section>
+<footer><span>© 2026 Nikolas Bradshaw</span><span>nbbshaw.com</span></footer>
+</body></html>
