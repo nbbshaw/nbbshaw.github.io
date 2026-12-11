@@ -1,0 +1,54 @@
+# Nikolas Bradshaw
+
+> Nikolas Bradshaw is the founder of Infinary and the Operations Manager at Sapphire Fountains, based in Bountiful, Utah. I build the software that runs real operations: ERPNext systems, the AI agents that work inside them, and the engineering tools behind commercial fountains.
+
+## Roles
+
+- Founder, Infinary (2026 to now): Infinary deploys single-tenant ERPNext on the client's own GCP project, with their own encryption keys, no per-seat licensing, and AI agents built into everyday workflows. Website: https://infinary.io
+- Operations Manager, Sapphire Fountains (2025 to now): Sapphire Fountains designs, builds, services and rents commercial fountains and water features. I moved the company from QuickBooks to a self-hosted ERPNext on Google Cloud and build the tools around it. Website: https://sapphirefountains.com
+
+## Infinary projects
+
+- **Infinary platform** (Astro, SolidJS, Terraform, GCP): The marketing site, the customer portal, the control-plane API and per-customer infrastructure in one monorepo. Golden ERPNext v16 images are built in Cloud Build and provisioned with Terraform.
+- **Kremio** (Expo, TypeScript, iOS and Android): A mobile app for any Frappe or ERPNext site: lists and forms drawn from metadata, an approvals inbox, barcode scanning, push notifications and full offline sync with on-screen conflict resolution.
+- **Kremio Connect** (Frappe app, MCP server): The server half of Kremio. Every action the app or an AI client can take, with Frappe permissions checked and an audit log written on every call, plus an MCP endpoint for AI tools.
+- **Infinary Controls** (Frappe app, Ed25519): The customer's console for giving Infinary's AI agents access to their ERP, and taking it away. Pairing is one-time and customer-initiated; every agent call carries a signed, replay-proof assertion.
+- **Infinary Agent** (Python sidecar, outbound only): Runs on every managed instance and reports home without opening an inbound port. A dual fingerprint of files and database customizations tells safe one-click upgrades apart from ones that need a person.
+- **Orca-strator** (FastAPI, React, LangGraph): A visual workflow builder for AI agents and the engine behind Infinary's agents. A planner splits a request into tasks, fans them out to concurrent model calls on any provider, and streams each one into its own lane on the canvas.
+- **Outreach sequences** (Frappe, ERPNext CRM): Infinary's own sales tooling inside ERPNext: multi-step email sequences, a review queue and pacing rules built on the Lead record.
+
+## Sapphire Fountains projects
+
+- **ERPNext Enhancements** (Frappe v16, Python, 40+ modules): The company's custom ERPNext app: project planning and Gantt views, procurement approvals, maintenance contracts, rentals, a time-clock kiosk app, QuickBooks and Stripe. Over 200,000 lines of Python.
+- **Triton** (FastAPI, Vue 3, Gemini on Vertex AI): An AI companion over ERPNext, Google Workspace, QuickBooks and the phone line. Streaming chat with tool use, a morning briefing, call transcription and CRM logging; every write is confirmed and audit-logged.
+- **Aquafect** (Rust, Unreal Engine 5): A fountain simulator with one design model for hydraulics, electrical, show programming and client renders. A pure-Rust engine with a C interface into Unreal Engine 5.
+- **Digital Rain Curtain** (three.js, WebGPU, ESP32): Simulator, show designer and controller tooling for a digital rain curtain built with a University of Utah mechanical engineering class. Hydraulics, 3D preview and controller firmware, in one offline HTML file.
+- **Fountain Lovers** (Astro, Cloudflare Workers): A blog that features one fountain a week, with a staff submission app that signs in with Google and commits posts straight to the site.
+
+Most of these repositories are private; the descriptions above are the public summary.
+
+## Work history
+
+- 2026 to now: Founder, Infinary
+- 2025 to now: Operations Manager, Sapphire Fountains
+- 2014 to now: Freelance software engineer, Remote, Salt Lake City
+- 2018: Liquids supervisor, Nutraceutical
+- 2017: Test engineer, Ivanti
+- 2016: Software engineer, ARUP Laboratories
+- 2013 to 2016: Software engineer, Vant4ge
+- 2012 to 2013: Web developer, Spring Mobile
+
+## Skills
+
+- ERP: Frappe / ERPNext, Python, MariaDB, QuickBooks migration
+- AI: Gemini on Vertex AI, MCP servers, Agent tooling, RAG
+- Platform: Google Cloud, Terraform, Cloud Build, Cloudflare Workers, Docker
+- Apps: Vue 3, SolidJS, Astro, Expo / React Native, FastAPI
+- Engineering: Rust, Unreal Engine 5, three.js, ESP32
+- Operations: Project management, Process design, Team leadership
+
+## Contact
+
+- Email: contact@nbbshaw.com
+- GitHub: https://github.com/nbbshaw
+- Website: https://nbbshaw.com/
